@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+    <title>Modern Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admind.css">
+    <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+    <link rel="stylesheet" href="./fontawesome-free-6.4.2-web/css/all.min.css">
+    
+</head>
+<body>
+   <input type="checkbox" id="menu-toggle">
+    <div class="sidebar">
+        <div class="side-header">
+            <h3>M<span>odern</span></h3>
+        </div>
+        
+        <div class="side-content">
+            <div class="profile">
+                <div class="profile-img bg-img" style="background-image: url(./logonew.jpg)"></div>
+                <h4>NVCA</h4>
+                <small>Admin Of This Page</small>
+            </div>
+
+            <div class="side-menu">
+                <ul>
+                    <li>
+                        <a href="./index.html">
+                         <span class="las la-home"></span>
+                             <small>Dashboard</small>
+                         </a>
+                     </li>
+                     <li>
+                        <a href="./adminc.html">
+                             <span class="las la-shopping-cart"></span>
+                             <small>Customer</small>
+                         </a>
+                     </li>
+                     <li>
+                         <a href="./adminh.html" class="active">
+                              
+                              <span class="las la-user-alt"></span>
+                              <small>Orders</small>
+                          </a>
+                      </li>
+                      
+                      <li>
+                         <a href="./adminp.html">
+                              <span class="las la-clipboard-list"></span>
+                              <small>Products</small>
+                          </a>
+                      </li>
+ 
+                      <li>
+                         <a href="./admindnew.html">
+                              <span class="las la-tasks"></span>
+                              <small>Tasks</small>
+                          </a>
+                      </li>
+                     <li>
+                         
+                        <a href="">
+                             <span class="las la-envelope"></span>
+                             <small>Mailbox</small>
+                         </a>
+                     </li>
+
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        
+        <header>
+            <div class="header-content">
+                <label for="menu-toggle">
+                    <span class="las la-bars"></span>
+                </label>
+                
+                <div class="header-menu">
+                    <label for="">
+                        <span class="las la-search"></span>
+                    </label>
+                    
+                    <div class="notify-icon">
+                        <span class="las la-envelope"></span>
+                        <span class="notify">4</span>
+                    </div>
+                    
+                    <div class="notify-icon">
+                        <span class="las la-bell"></span>
+                        <span class="notify">3</span>
+                    </div>
+                    
+                    <div class="user">
+                        <div class="bg-img" style="background-image: url()"></div>
+                        
+                        <span class="las la-power-off"></span>
+                        <span>Logout</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        
+        <main>
+            
+            <!-- <div class="page-header">
+                <h1>Dashboard</h1>
+                <small>Home / Dashboard</small>
+            </div> -->
+            
+            <div class="page-content">
+            
+                <div class="analytics1">
+
+                    <div class="card1">
+                        <a href="./admindnew.html" class=""><div class="card-head">
+                            <h2>$653,200</h2>
+                            <span class="las la-clipboard-list"></span>
+                        </div>
+                        <div class="card-progress">
+                            <small>Monthly revenue growth</small>
+                            <div class="card-indicator">
+                                <div class="indicator two" style="width: 80%"></div>
+                            </div>
+                        </div></a>
+                    </div>
+
+                    <div class="card">
+                        <a href="./adminday.html" class=""><div class="card-head">
+                            <h2>$253,050</h2>
+                            <span class="las la-shopping-cart"></span>
+                        </div>
+                        <div class="card-progress">
+                            <small>Monthly revenue growth</small>
+                            <div class="card-indicator">
+                                <div class="indicator three" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div></a>
+                        </div>
+                    </div> 
+
+                </div>
+
+
+                <div class="records table-responsive">
+
+                    <div class="record-header">
+                        <div class="add">
+                            <!-- <span>Entries</span>
+                            <select name="" id="">
+                                <option value="">ID</option>
+                            </select> -->
+                            <!-- <button>Add new Product</button> -->
+                        </div>
+
+                        <div class="browse">
+                           <input type="search" placeholder="Search" class="record-search">
+                            <select name="" id="">
+                                <option value="">ID</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <table width="100%">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th><span class="las la-sort"></span> CLIENT IMFORMATION</th>
+                                    <th><span class="las la-sort"></span> PRODUCT</th>
+                                    <th><span class="las la-sort"></span> TOTAL</th>
+                                    <th><span class="las la-sort"></span> ORDER STATUS</th>
+                                    <th><span class="las la-sort"></span> MORE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#1</td>
+                                    <td>
+                                        <div class="client">
+                                            <div class="client-img bg-img" style="background-image: url(./1.jpg)"></div>
+                                            <div class="client-info">
+                                                <h4>Andrew Bruno</h4>
+                                                <div class=""><small>(+84) 234567777</small></div>
+                                                <div class=""><small>bruno@crossover.org</small></div>
+                                                <small>123 Hai Bà Trưng P.3 Q.1</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="">
+                                            <span class="">
+                                                Sugar Plum Fairy Cupcakes
+                                            </span>
+                                        </div>
+                                        <small>Số lượng: 1</small>
+                                    </td>
+                                    <td>
+                                        180.000đ
+                                    </td>
+                                    <td class="ht">
+                                        Hoàn Thành
+                                    </td>
+                                    <td>
+                                        <div class="actions">
+                                            <a href="history1.html" class=""><span class="las la-eye"></span></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#2</td>
+                                    <td>
+                                        <div class="client">
+                                            <div class="client-img bg-img" style="background-image: url(./2.jpg)"></div>
+                                            <div class="client-info">
+                                                <h4>Sara Exty</h4>
+                                                <div class=""><small>(+84) 234568888</small></div>
+                                                <div class=""><small>sara@crossover.org</small></div>
+                                                <small>3 Pastuer P.1 Q.3 </small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="">
+                                            <span class="">
+                                                Pure Blueberry Cream Cake
+                                            </span>
+                                        </div>
+                                        <small>Số lượng: 1</small>
+                                    </td>
+                                    <td>
+                                        315.000đ
+                                    </td>
+                                    <td class="ht">
+                                        Hoàn Thành
+                                    </td>
+                                    <td>
+                                        <div class="actions">
+                                            <a href="history.html" class=""><span class="las la-eye"></span></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#3</td>
+                                    <td>
+                                        <div class="client">
+                                            <div class="client-img bg-img" style="background-image: url(./3.jpg)"></div>
+                                            <div class="client-info">
+                                                <h4>Hana Bruno</h4>
+                                                <div class=""><small>(+84) 234569999</small></div>
+                                                <div class=""><small>hana@crossover.org</small></div>
+                                                <small>23 Võ Thị Sáu P.3 Q.3</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="">
+                                            <span class="">
+                                                Eggnog Winter Wonderland Cupcakes
+                                            </span>
+                                        </div>
+                                        <small>Số lượng: 2</small>
+                                    </td>
+                                    <td>
+                                        360.000đ
+                                    </td>
+                                    <td class="ht">
+                                        Hoàn thành
+                                    </td>
+                                    <td>
+                                        <div class="actions">
+                                            <a href="history1.html" class=""><span class="las la-eye"></span></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#4</td>
+                                    <td>
+                                        <div class="client">
+                                            <div class="client-img bg-img" style="background-image: url(./4.jpg)"></div>
+                                            <div class="client-info">
+                                                <h4>Exty Bruno</h4>
+                                                <div class=""><small>(+84) 234560000</small></div>
+                                                <div class=""><small>exty@crossover.org</small></div>
+                                                <small>123 An Dương Vương P.5 Q.3</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="">
+                                            <span class="">
+                                                Multi-layer Chocolate Cake
+                                            </span>
+                                        </div>
+                                        <small>Số lượng: 1</small>
+                                    </td>
+                                    <td>
+                                        270.000đ
+                                    </td>
+                                    <td class="ht">
+                                        Hoàn Thành
+                                    </td>
+                                    <td>
+                                        <div class="actions">
+                                            <a href="history1.html" class=""><span class="las la-eye"></span></a>
+                                        </div>
+                                    </td>
+                                </tr>
+
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            
+            </div>
+            
+        </main> 
+    </div>
+
+    <div class="modal">
+        <div class="modal__overlay">
+
+        </div>
+        <div class="modal__bodyh modal__body">
+            <di class="modal__inner">
+                <di class="auth-formh">
+                    <div class="auth-form__container">
+                        <div class="auth-form__header">
+                            <h3
+                                class="auth-form__heading-xndh auth-form__heading-tv auth-form__heading auth-form__heading-dx ">HISTORY ORDERS</h3>
+                            <!-- <span class="auth-form__switch-btn">
+                                <a href="/dk.html" class="dn">Đăng ký</a>
+                            </span> -->
+                        </div>
+    
+                        <div class="auth-form__form">
+                            <div class="ttskdh">
+                                <div class="ttsk-dh-trai">
+                                   <div class="dvvc-skdh">
+                                      <i class="fa-solid fa-truck"></i><span class="dvvc-skdh-chu">Thông tin vận chuyển:</span>
+                                      <div class="tron-dh">
+                                         
+                                        <i class="fa-solid fa-circle" style="color: #ffb8c2; font-size: 0.7rem;"></i>
+                                        <span class="tg-dh">Hoàn thành</span>
+                                         <ul class="dxl-ht">
+                                            <!-- <li class="dxl-ht1">Đơn hàng đang được xử lý <i class="fa-solid fa-check" style="color: #22b9a0;"></i></li>
+                                            <li class="dxl-ht1">Đơn hàng đã được xử lý</li>
+                                            <li class="dxl-ht1">Hoàn thành</li> -->
+                                            <!-- <li class="dxl-ht">
+                                                <select class="txt" name="cmbDanhMuc" id="cmbDanhMuc" style="width:200px;">
+                                                    <option value="1">Đơn hàng đang được xử lý</option>
+                                                    <option value="2">Đơn hàng đã được xử lý</option>
+                                                    <option value="3">Hoàn thành</option>
+                                                    <option value="4">Đã hủy</option>
+                                                </select>
+                                            </li> -->
+                                        </ul>
+                                         
+                                         <div>
+                                            <span class="tgian-dh">10-11-2023</span>
+                                         </div>
+                                      </div>
+                                   </div>
+                                   <div class="ten-skdh">
+                                      <i class="fa-solid fa-location-dot" style="font-size: 1.3rem;"></i><span class="ten-skdh-chu">Thông tin nhận hàng:</span>
+                                   </div>
+                                   
+                                   <div class="pttt-skdh">
+                                      <i class="fa-brands fa-gratipay" style="font-size: 1.3rem;"></i>
+                                      <span class="pttt-skdh-chu">Phương thức thanh toán:</span>
+                                      <div class="tron-dh">
+                                         <i class="fa-solid fa-circle" style="color: #ffb8c2; font-size: 0.7rem;"></i>
+                                         <span class="">STK của bạn: 0567301252</span>
+                                         <div>
+                                            <span class="tgian-dh">Ngân hàng: MB Bank</span>
+                                         </div>
+                                      </div>
+                                   </div>
+                                   <!-- <div class="stk-skdh">
+                                      <h3 class="">STK của bạn:</h3>
+                                   </div>
+                                   <div class="nh-skdh">
+                                      <h3 class="">Ngân hàng:</h3>
+                                   </div> -->
+                                   <div class="ma-skdh">
+                                      <i class="fa-regular fa-rectangle-list"></i><span class="ma-skdh-chu">Mã đơn hàng:</span>
+                                      <div class="tron-dh">
+                                         <i class="fa-solid fa-circle" style="color: #ffb8c2; font-size: 0.7rem;"></i>
+                                         <span class="">Thời gian đặt hàng: 4-11-2023</span>
+                                         <div>
+                                            <span class="tgian-dh">Thời gian thanh toán: 4-11-2023</span>
+                                         </div>
+                                      </div>
+                                   </div>
+                                   <div class="tien-skdh">
+                                      <i class="fa-solid fa-money-check-dollar"></i><span class="tien-skdh-chu">Thành tiền:</span>
+                                   </div>
+                                </div>
+                                <div class="ttsk-dh-phai">
+                                   
+                                   <!-- <div class="nd-skdh1">
+                                      <span class="">20:00 | 3/11/2023</span>
+                                   </div>
+                                   <div class="ng-skdh1">
+                                      <span class="">8/11/2023</span>
+                                   </div> -->
+                                   <div class="dvvc-skdh1">
+                                      <span class="">Nhanh</span>
+                                   </div>
+                                   <div class="tsd-skdh1">
+                                   <div class="ten-skdh1">
+                                      <span class="">Andrew Bruno</span>
+                                   </div>
+                                   <div class="sdt-skdh1">
+                                      <span class="">(+84) 234567777</span>
+                                   </div>
+                                    <div class="dc-skdh1">
+                                      <div class="">
+                                         <span class="">123 Hai Bà Trưng,</span>
+                                      </div>
+                                      <div class="">
+                                         <span class="">P.3,</span>
+                                         <span class="">Q.1,</span>
+                                         <span class="">TP.HCM</span>
+                                      </div>
+                                   </div>
+                                </div>
+                                   <div class="pttt-skdh1">
+                                      <!-- <span class="">Thanh toán khi nhận hàng</span> -->
+                                      <span class="">Thanh toán bằng ngân hàng</span>
+                                   </div>
+                                   <!-- <div class="stk-skdh1">
+                                      <span class="">0567301252</span>
+                                   </div>
+                                   <div class="nh-skdh1">
+                                      <span class="">MB Bank</span>
+                                   </div> -->
+                                   <div class="ma-skdh1">
+                                      <span class="">231101G1EYCRWP</span>
+                                   </div>
+                                   <div class="tien-skdh1">
+                                      <span class="">295.000đ</span>
+                                   </div> 
+                                </div>
+                             </div>
+                        </div>
+    
+                        <div class="auth-form__controls">
+                            <a href="./admindnew.html"><button class="btn btn--normal auth-form__controls-back">BACK</button></a>
+                        </div>
+                    </div>
+    </div>
+</body>
+</html>

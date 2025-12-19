@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+    <title>Modern Admin Dashboard</title>
+    <link rel="stylesheet" href="tn.css">
+    <link rel="stylesheet" href="admind.css">
+    <link rel="stylesheet" href="./xoa.html">
+    <link rel="stylesheet" href="./sua.html">
+    <link rel="stylesheet" href="./them.html">
+    <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+</head>
+<body>
+   <input type="checkbox" id="menu-toggle">
+    <div class="sidebar">
+        <div class="side-header">
+            <h3>M<span>odern</span></h3>
+        </div>
+        
+        <div class="side-content">
+            <div class="profile">
+                <div class="profile-img bg-img" style="background-image: url(./logonew.jpg)"></div>
+                <h4>NVCA</h4>
+                <small>Admin Of This Page</small>
+            </div>
+
+            <div class="side-menu">
+                <ul>
+                    <li>
+                       <a href="./index.html">
+                            <span class="las la-home"></span>
+                            <small>Dashboard</small>
+                        </a>
+                    </li>
+                    <li>
+                       <a href="./adminc.html">
+                            <span class="las la-user-alt"></span>
+                            <small>Customer</small>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./adminh.html">
+                             <span class="las la-shopping-cart"></span>
+                             <small>Orders</small>
+                         </a>
+                     </li>
+                     <li>
+                        <a href="./adminp.html">
+                             <span class="las la-clipboard-list"></span>
+                             <small>Products</small>
+                         </a>
+                     </li>
+                     <li>
+                        <a href="./admindnew.html" class="active">
+                             <span class="las la-tasks"></span>
+                             <small>Total</small>
+                         </a>
+                     </li>
+                    <li>
+                       <a href="">
+                            <span class="las la-envelope"></span>
+                            <small>Mailbox</small>
+                        </a>
+                    </li>
+                    
+                    
+                    
+
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        
+        <header>
+            <div class="header-content">
+                <label for="menu-toggle">
+                    <span class="las la-bars"></span>
+                </label>
+                
+                <div class="header-menu">
+                    <label for="">
+                        <span class="las la-search"></span>
+                    </label>
+                    
+                    <div class="notify-icon">
+                        <span class="las la-envelope"></span>
+                        <span class="notify">4</span>
+                    </div>
+                    
+                    <div class="notify-icon">
+                        <span class="las la-bell"></span>
+                        <span class="notify">3</span>
+                    </div>
+                    
+                    <div class="user">
+                        <div class="bg-img" style="background-image: url(./ka.jpg)"></div>
+                        
+                        <span class="las la-power-off"></span>
+                        <span>Logout</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        
+        <main>
+            
+            <!-- <div class="page-header">
+                <h1>Dashboard</h1>
+                <small>Home / Dashboard</small>
+            </div> -->
+            
+            <div class="page-content">
+            
+                <div class="analytics1">
+
+                    <div class="card">
+                        <a href="./admindnew.html" class=""><div class="card-head">
+                            <h2>$653,200</h2>
+                            <span class="las la-clipboard-list"></span>
+                        </div>
+                        <div class="card-progress">
+                            <small>Total revenue</small>
+                            <div class="card-indicator">
+                                <div class="indicator two" style="width: 80%"></div>
+                            </div>
+                        </div></a>
+                    </div>
+
+                    <div class="card1">
+                        <a href="./adminday.html" class=""><div class="card-head">
+                            <h2>$253,050</h2>
+                            <span class="las la-shopping-cart"></span>
+                        </div>
+                        <div class="card-progress">
+                            <small>Total revenue</small>
+                            <div class="card-indicator">
+                                <div class="indicator three" style="width: 65%"></div>
+                            </div>
+                        </div></a>
+                    </div>
+
+                </div>
+
+
+                <div class="records table-responsive">
+
+                    <div class="record-header">
+                        <div class="add">
+                            <span>Time</span>
+                             <div class="browse">
+                                <input type="search" placeholder="1/10/2023-31/10/2023" class="record-search">
+                             </div>
+                             <div class="date-mot">
+                                <span>From</span>
+                                <input type="date" class="date">
+                            </div>
+                            <div class="date-hai">
+                                <span>To</span>
+                                <input type="date" class="date">
+                            </div>
+                            <div class="tk">
+                                <button>Thống kê</button>
+                            </div>
+                        </div>
+                        <div class="browse">
+                            <input type="search" placeholder="Search" class="record-search">
+                             <!-- <select name="" id="">
+                                 <option value=""></option>
+                                 <option value=""></option>
+                             </select> -->
+                         </div>
+                    </div>
+
+                    <div>
+                        <table width="100%">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th><span class="las la-sort"></span> NAME PRODUCT</th>
+                                    <th><span class="las la-sort"></span> QUANTITY SOLD</th>
+                                    <th><span class="las la-sort"></span> TOTAL SOLD</th>
+                                    <th><span class="las la-sort"></span> MORE</th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#1</td>
+                                    <td>
+                                        <div class="client">
+                                           <div class="client-img bg-img" style="background-image: url(./cake1.jpg)"></div>
+                                            <div class="client-info">
+                                                <h4>Multi-layer Chocolate Cake</h4>
+                                                <small><a href="#" class="imf"><span class="las la-eye"></span></a></small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    
+                                    <td>
+                                       55
+                                    <td>
+                                        14.850.000đ
+                                   
+                                            
+                                    <td>
+                                        <div class="actions">
+                                            <a href="#" class="imf"><span class="las la-eye"></span></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#2</td>
+                                    <td>
+                                        <div class="client">
+                                           <div class="client-img bg-img" style="background-image: url(./cupcake2.jpg)"></div>
+                                            <div class="client-info">
+                                                <h4>Sugar Plum Fairy Cupcakes</h4>
+                                                <small><a href="#" class="imf"><span class="las la-eye"></span></a></small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                   
+                                    <td>
+                                       50
+                                    <td>
+                                        9.000.000đ
+                                    </td>
+                                    
+                                    <td>
+                                        <div class="actions">
+                                            <a href="#" class="imf"><span class="las la-eye"></span></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#3</td>
+                                    <td>
+                                        <div class="client">
+                                           <div class="client-img bg-img" style="background-image: url(./cupcake3.jpg)"></div>
+                                            <div class="client-info">
+                                                <h4>Eggnog Winter Wonderland Cupcakes</h4>
+                                                <small><a href="#" class="imf"><span class="las la-eye"></span></a></small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                   
+                                    <td>
+                                       10
+                                    <td>
+                                        1.800.000đ
+                                    </td>
+                                    
+                                            
+                                    <td>
+                                        <div class="actions">
+                                            <a href="#" class="imf"><span class="las la-eye"></span></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#4</td>
+                                    <td>
+                                        <div class="client">
+                                           <div class="client-img bg-img" style="background-image: url(./cake2.jpg)"></div>
+                                            <div class="client-info">
+                                                <h4>Pure Blueberry Cream Cake</h4>
+                                                <small><a href="#" class="imf"><span class="las la-eye"></span></a></small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                   
+                                    <td>
+                                       59
+                                    <td>
+                                        18.585.000đ
+                                    </td>
+                                    
+                                    <td>
+                                        <div class="actions">
+                                            <a href="#" class="imf"><span class="las la-eye"></span></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            
+            </div>
+            
+        </main>
+        
+    </div>
+
+
+
+</body>
+</html>

@@ -1,0 +1,450 @@
+<?php 
+    session_start();
+
+    require_once('createdb.php');
+    require_once('component.php');
+
+    $database = new createdb("Productdb", "Productttb");
+
+    // Xử lý khi người dùng thêm sản phẩm vào giỏ hàng
+    if(isset($_POST['add'])){
+        if(isset($_SESSION['cart'])) {
+            $item_array_id = array_column($_SESSION['cart'], "product_id");
+
+            if(in_array($_POST['product_id'], $item_array_id)) {
+                echo "<script>alert('Product is already added in the cart')</script>";
+                echo "<script>window.location='list-left-pro.php'</script>";
+            } else {
+                $count = count($_SESSION['cart']);
+                $item_array = array(
+                    'product_id'=>$_POST['product_id']
+                );
+
+                $_SESSION['cart'][$count] = $item_array;
+            }
+            
+        } else {
+            $item_array = array(
+                'product_id'=>$_POST['product_id']
+            );
+
+            $_SESSION['cart'][0] = $item_array;
+        }
+
+        // Refresh session cart
+        $_SESSION['cart'] = array_values($_SESSION['cart']);
+    }
+?>
+
+
+
+<!doctype html>
+<html class="no-js" lang="en">
+
+
+<!-- Mirrored from htmldemo.net/flosun/flosun/shop-list-left.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 04 Dec 2022 05:03:17 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>FloSun - Flower Shop HTML5 Template</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico">
+
+    <!-- CSS
+	============================================ -->
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css">
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="assets/css/vendor/font.awesome.min.css">
+    <!-- Linear Icons CSS -->
+    <link rel="stylesheet" href="assets/css/vendor/linearicons.min.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="assets/css/plugins/swiper-bundle.min.css">
+    <!-- Animation CSS -->
+    <link rel="stylesheet" href="assets/css/plugins/animate.min.css">
+    <!-- Jquery ui CSS -->
+    <link rel="stylesheet" href="assets/css/plugins/jquery-ui.min.css">
+    <!-- Nice Select CSS -->
+    <link rel="stylesheet" href="assets/css/plugins/nice-select.min.css">
+    <!-- Magnific Popup -->
+    <link rel="stylesheet" href="assets/css/plugins/magnific-popup.css">
+
+    <!-- Main Style CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+
+<body>
+
+ 
+
+    <!-- Header Area Start Here -->
+    <?php
+        require_once("header.php");
+    ?>
+    <!-- Header Area End Here -->
+    <!-- Breadcrumb Area Start Here -->
+    <div class="breadcrumbs-area position-relative">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <div class="breadcrumb-content position-relative section-content">
+                        <h3 class="title-3">FLowers Sidebar</h3>
+                        <ul>
+                            <li><a href="index-3.html">Home</a></li>
+                            <li>Flowers</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Breadcrumb Area End Here -->
+    <!-- Shop Main Area Start Here -->
+    <div class="shop-main-area">
+    <div class="container container-default custom-area">
+        <div class="row flex-row-reverse">
+            <div class="col-lg-3 col-12 col-custom">
+                <!-- Sidebar Widget Start -->
+                <aside class="sidebar_widget widget-mt">
+                    <div class="widget_inner">
+                        <div class="widget-list widget-mb-1">
+                            <h3 class="widget-title">Search</h3>
+                            <div class="search-box">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="Search Our Store" aria-label="Search Our Store">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-outline-secondary" type="button">
+                                            <i class="fa fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="widget-list widget-mb-1">
+                            <h3 class="widget-title">Menu Categories</h3>
+                            <!-- Widget Menu Start -->
+                            <nav>
+                                <ul class="mobile-menu p-0 m-0">
+                                    <li class="menu-item-has-children"><a href="shop-list-left.php">All Flowers</a></li>
+                                    <li class="menu-item-has-children">New Flowers
+                                        <ul class="dropdown">
+                                            <li><a href="">Interior Decor</a></li>
+                                            <li><a href="">Wedding Flowers</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="menu-item-has-children">Best Seller
+                                        <ul class="dropdown">
+                                            <li class="menu-item-has-children"><a href="./bestsl-inter.php">Interior Decor</a>
+                                            <li class="menu-item-has-children"><a href="./bestsl-wed.php">Wedding Flowers</a>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </nav>
+                            <!-- Widget Menu End -->
+                        </div> 
+                        <div class="widget-list widget-mb-3">
+                            <h3 class="widget-title">Tags</h3>
+                            <div class="sidebar-body">
+                                <ul class="tags">
+                                    <li><a href="#">Modern</a></li>
+                                    <li><a href="#">Sweet</a></li>
+                                    <li><a href="#">Romantic</a></li>
+                                    <li><a href="#">Wedding</a></li>
+                                    <li><a href="#">Simple</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="widget-list widget-mb-1">
+                            <h3 class="widget-title">Price Filter</h3>
+                            <!-- Widget Menu Start -->
+                            <form action="#">
+                                <div id="slider-range"></div>
+                                <button type="submit">Filter</button>
+                                <input type="text" name="text" id="amount" />
+                            </form>
+                            <!-- Widget Menu End -->
+                        </div>
+                    </div>
+                </aside>
+                <!-- Sidebar Widget End -->
+            </div>
+            <div class="col-lg-9 col-12 col-custom widget-mt">
+                <!--shop toolbar start-->
+                <div class="shop_toolbar_wrapper mb-30">
+                    <div class="shop_toolbar_btn">
+                        <button data-role="grid_list" type="button" class="active btn-list" title="List"><i class="fa fa-th-list"></i></button>
+                        <button data-role="grid_3" type="button" class="btn-grid-3" title="Grid"><i class="fa fa-th"></i></button>
+                    </div>
+                    <div class="shop-select">
+                        <form class="d-flex flex-column w-100" action="#">
+                            <div class="form-group">
+                                <select class="form-control nice-select w-100">
+                                    <option selected value="1">Alphabetically, A-Z</option>
+                                    <option value="2">Alphabetically, Z-A</option>
+                                    <option value="4">Low to high</option>
+                                    <option value="5">High to low</option>
+                                </select>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <!--shop toolbar end-->
+                <!-- Shop Wrapper Start -->
+                <div class="row shop_wrapper grid_list">
+                    <?php
+                    // Hiển thị sản phẩm
+                    $result = $database->getData();
+                
+                    // Hiển thị sản phẩm
+                    if ($result) {
+                        while ($row = mysqli_fetch_assoc($result)) {
+                            inter($row['product_name'], $row['product_price'], $row['product_img'], $row['product_des'], $row['id']);
+                        }
+                    }
+                        
+                    ?>
+                </div>
+                <!-- Shop Wrapper End -->
+                <!-- Bottom Toolbar Start -->
+                <div class="row">
+                    <div class="col-sm-12 col-custom">
+                        <div class="toolbar-bottom">
+                            <div class="pagination">
+                                <ul>
+                                    
+                                
+                                </ul>
+                            </div>
+                            <p class="desc-content text-center text-sm-right mb-0">Showing 8 of 8 results</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bottom Toolbar End -->
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- Shop Main Area End Here -->
+    <!--Footer Area Start-->
+    <footer class="footer-area mt-no-text">
+        <div class="footer-widget-area">
+            <div class="container container-default custom-area">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-custom">
+                        <div class="single-footer-widget m-0">
+                            <div class="footer-logo">
+                                <a href="index.html">
+                                    <img src="assets/images/logo/logo-footer.png" alt="Logo Image">
+                                </a>
+                            </div>
+                            <p class="desc-content">Lorem Khaled Ipsum is a major key to success. To be successful you’ve got to work hard you’ve got to make it.</p>
+                            <div class="social-links">
+                                <ul class="d-flex">
+                                    <li>
+                                        <a class="rounded-circle" href="#" title="Facebook">
+                                            <i class="fa fa-facebook-f"></i>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="rounded-circle" href="#" title="Twitter">
+                                            <i class="fa fa-twitter"></i>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="rounded-circle" href="#" title="Linkedin">
+                                            <i class="fa fa-linkedin"></i>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="rounded-circle" href="#" title="Youtube">
+                                            <i class="fa fa-youtube"></i>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="rounded-circle" href="#" title="Vimeo">
+                                            <i class="fa fa-vimeo"></i>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-2 col-custom">
+                        <div class="single-footer-widget">
+                            <h2 class="widget-title">Information</h2>
+                            <ul class="widget-list">
+                                <li><a href="about-us.html">Our Company</a></li>
+                                <li><a href="contact-us.html">Contact Us</a></li>
+                                <li><a href="about-us.html">Our Services</a></li>
+                                <li><a href="about-us.html">Why We?</a></li>
+                                <li><a href="about-us.html">Careers</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-2 col-custom">
+                        <div class="single-footer-widget">
+                            <h2 class="widget-title">Quicklink</h2>
+                            <ul class="widget-list">
+                                <li><a href="about-us.html">About</a></li>
+                                <li><a href="blog.html">Blog</a></li>
+                                <li><a href="shop.html">Shop</a></li>
+                                <li><a href="cart.html">Cart</a></li>
+                                <li><a href="contact-us.html">Contact</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-2 col-custom">
+                        <div class="single-footer-widget">
+                            <h2 class="widget-title">Support</h2>
+                            <ul class="widget-list">
+                                <li><a href="contact-us.html">Online Support</a></li>
+                                <li><a href="contact-us.html">Shipping Policy</a></li>
+                                <li><a href="contact-us.html">Return Policy</a></li>
+                                <li><a href="contact-us.html">Privacy Policy</a></li>
+                                <li><a href="contact-us.html">Terms of Service</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-3 col-custom">
+                        <div class="single-footer-widget">
+                            <h2 class="widget-title">See Information</h2>
+                            <div class="widget-body">
+                                <address>123, ABC, Road ##, Main City, Your address goes here.<br>Phone: 01234 567 890<br>Email: https://example.com</address>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright-area">
+            <div class="container custom-area">
+                <div class="row">
+                    <div class="col-12 text-center col-custom">
+                        <div class="copyright-content">
+                            <p>Copyright © 2021 <a href="https://hasthemes.com/" title="https://hasthemes.com/">HasThemes</a> | Built with&nbsp;<strong>FloSun</strong>&nbsp;by <a href="https://hasthemes.com/" title="https://hasthemes.com/">HasThemes</a>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!--Footer Area End-->
+
+    <!-- Modal -->
+    <div class="modal flosun-modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <button type="button" class="close close-button" data-bs-dismiss="modal" aria-label="Close">
+                    <span class="close-icon" aria-hidden="true">x</span>
+                </button>
+                <div class="modal-body">
+                    <div class="container-fluid custom-area">
+                        <div class="row">
+                            <div class="col-md-6 col-custom">
+                                <div class="modal-product-img">
+                                    <a class="w-100" href="#">
+                                        <img class="w-100" src="assets/images/product/large-size/1.jpg" alt="Product">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-custom">
+                                <div class="modal-product">
+                                    <div class="product-content">
+                                        <div class="product-title">
+                                            <h4 class="title">Product dummy name</h4>
+                                        </div>
+                                        <div class="price-box">
+                                            <span class="regular-price ">$80.00</span>
+                                            <span class="old-price"><del>$90.00</del></span>
+                                        </div>
+                                        <div class="product-rating">
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star-o"></i>
+                                            <i class="fa fa-star-o"></i>
+                                            <span>1 Review</span>
+                                        </div>
+                                        <p class="desc-content">we denounce with righteous indignation and dislike men who are so beguiled and demoralized by the charms of pleasure of the moment, so blinded by desire, that they cannot foresee the pain and trouble that are bound to ensue; and equal blame bel...</p>
+                                        <form class="d-flex flex-column w-100" action="#">
+                                            <div class="form-group">
+                                                <select class="form-control nice-select w-100">
+                                                    <option>S</option>
+                                                    <option>M</option>
+                                                    <option>L</option>
+                                                    <option>XL</option>
+                                                    <option>XXL</option>
+                                                </select>
+                                            </div>
+                                        </form>
+                                        <div class="quantity-with-btn">
+                                            <div class="quantity">
+                                                <div class="cart-plus-minus">
+                                                    <input class="cart-plus-minus-box" value="0" type="text">
+                                                    <div class="dec qtybutton">-</div>
+                                                    <div class="inc qtybutton">+</div>
+                                                    <div class="dec qtybutton"><i class="fa fa-minus"></i></div>
+                                                    <div class="inc qtybutton"><i class="fa fa-plus"></i></div>
+                                                </div>
+                                            </div>
+                                            <div class="add-to_btn">
+                                                <a class="btn product-cart button-icon flosun-button dark-btn" href="cart.html">Add to cart</a>
+                                                <a class="btn flosun-button secondary-btn rounded-0" href="wishlist.html">Add to wishlist</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Start -->
+    <a class="scroll-to-top" href="#">
+        <i class="lnr lnr-arrow-up"></i>
+    </a>
+    <!-- Scroll to Top End -->
+
+    <!-- JS
+============================================ -->
+
+
+    <!-- jQuery JS -->
+    <script src="assets/js/vendor/jquery-3.6.0.min.js"></script>
+    <!-- jQuery Migrate JS -->
+    <script src="assets/js/vendor/jquery-migrate-3.3.2.min.js"></script>
+    <!-- Modernizer JS -->
+    <script src="assets/js/vendor/modernizr-3.7.1.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="assets/js/vendor/bootstrap.bundle.min.js"></script>
+
+
+    <!-- Swiper Slider JS -->
+    <script src="assets/js/plugins/swiper-bundle.min.js"></script>
+    <!-- nice select JS -->
+    <script src="assets/js/plugins/nice-select.min.js"></script>
+    <!-- Ajaxchimpt js -->
+    <script src="assets/js/plugins/jquery.ajaxchimp.min.js"></script>
+    <!-- Jquery Ui js -->
+    <script src="assets/js/plugins/jquery-ui.min.js"></script>
+    <!-- Jquery Countdown js -->
+    <script src="assets/js/plugins/jquery.countdown.min.js"></script>
+    <!-- jquery magnific popup js -->
+    <script src="assets/js/plugins/jquery.magnific-popup.min.js"></script>
+
+    <!-- Main JS -->
+    <script src="assets/js/main.js"></script>
+
+
+</body>
+
+
+<!-- Mirrored from htmldemo.net/flosun/flosun/shop-list-left.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 04 Dec 2022 05:03:18 GMT -->
+</html>
